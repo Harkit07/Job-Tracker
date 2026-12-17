@@ -20,16 +20,13 @@ The project is built with Next.js 16 and React 19. Its main interface areas incl
 
 ## Current Status
 
-The project structure and several planned application routes are in place:
+The repository contains the initial Next.js application structure, UI directories, authentication placeholders, and API route paths. Core application behavior is still being implemented.
 
-- Login and registration routes
-- Application board route
-- Dashboard route
-- Application detail route
-- Prisma PostgreSQL configuration
-- Server action files for authentication, applications, and interviews
-
-The authentication, database models, and application workflow are still under development.
+- Login and registration pages are present.
+- Application board, dashboard, and detail route shells are present.
+- Authentication, application, interview, statistics, Prisma, and validation modules are in place or being developed.
+- Prisma 7 is configured for PostgreSQL.
+- Automated reminders and data export API route shells are present.
 
 ## Getting Started
 
@@ -52,6 +49,8 @@ The authentication, database models, and application workflow are still under de
    ```env
    DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE"
    ```
+
+   Add any additional environment variables required by the authentication, Redis, email, or reminder integrations before using those features.
 
 3. Generate the Prisma client:
 
@@ -83,6 +82,15 @@ The authentication, database models, and application workflow are still under de
 
 ```text
 Job Tracker/
+├── prisma/
+│   ├── schema.prisma             # PostgreSQL datasource and database models
+│   └── seed.ts                   # Optional database seed script
+├── public/
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
 ├── src/
 │   ├── actions/
 │   │   ├── application.actions.ts  # Application CRUD and workflow server actions
@@ -106,12 +114,12 @@ Job Tracker/
 │   │   ├── api/
 │   │   │   ├── auth/
 │   │   │   │   └── [...nextauth]/
-│   │   │   │       └── route.ts    # NextAuth API handler
+│   │   │   │       └── route.ts  # NextAuth API handler
 │   │   │   ├── cron/
 │   │   │   │   └── reminders/
-│   │   │   │       └── routes.ts   # Scheduled reminder endpoint
-│   │   │   └── exports/
-│   │   │       └── routes.ts       # Application data export endpoint
+│   │   │   │       └── route.ts    # Scheduled reminder endpoint
+│   │   │   └── export/
+│   │   │       └── route.ts        # Application data export endpoint
 │   │   ├── error.tsx               # Application error UI
 │   │   ├── globals.css             # Global styles and Tailwind configuration
 │   │   ├── icon.png                # Application icon
@@ -119,26 +127,30 @@ Job Tracker/
 │   │   ├── not-found.tsx           # Custom 404 page
 │   │   └── page.tsx                # Public landing page
 │   ├── components/
-│   │   ├── boards/                 # Board and drag-and-drop components
+│   │   ├── board/                  # Board and drag-and-drop components
+│   │   │   ├── Board.tsx
+│   │   │   ├── Card.tsx
+│   │   │   └── Column.tsx
 │   │   ├── charts/                 # Dashboard charts
+│   │   │   ├── Funnel.tsx
+│   │   │   └── WeeklyBar.tsx
 │   │   ├── forms/                  # Application and interview forms
-│   │   └── ui/                     # Reusable application UI components
-│   ├── lib/                        # Shared application helpers
-│   └── validators/                 # Zod request and form validation schemas
-├── components/
-│   └── ui/
-│       ├── button.tsx              # Reusable button component
-│       └── input.tsx               # Reusable input component
-├── lib/
-│   └── utils.ts                    # Shared utility functions
-├── prisma/
-│   └── schema.prisma               # PostgreSQL datasource and database models
-├── public/
-│   ├── file.svg
-│   ├── globe.svg
-│   ├── next.svg
-│   ├── vercel.svg
-│   └── window.svg
+│   │   │   ├── ApplicationForm.tsx
+│   │   │   └── InterviewForm.tsx
+│   │   └── ui/                     # Reusable UI components
+│   │       ├── button.tsx
+│   │       └── input.tsx
+│   ├── lib/
+│   │   ├── auth.ts                 # Authentication configuration
+│   │   ├── prisma.ts               # Prisma client
+│   │   ├── position.ts             # Kanban positioning helpers
+│   │   ├── stats.ts                # Dashboard statistics
+│   │   ├── utils.ts                # Shared utility functions
+│   │   └── validators/
+│   │       ├── application.ts      # Application validation schemas
+│   │       ├── auth.ts             # Authentication validation schemas
+│   │       └── interview.ts        # Interview validation schemas
+│   └── proxy.ts                    # Next.js request proxy configuration
 ├── .env                            # Local environment variables
 ├── AGENTS.md                       # Repository-specific agent instructions
 ├── components.json                 # shadcn/ui configuration
