@@ -83,7 +83,7 @@ const COMPUTED_CONNECTORS: ComputedConnector[] = COMPUTED_STAGES.slice(
 export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-[#060913] text-white px-4 sm:px-6 lg:px-8 py-6">
-      <div className="max-w-[1400px] mx-auto">
+      <div className="max-w-350 mx-auto">
         {/* Top Header Row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
@@ -91,7 +91,7 @@ export default function DashboardPage() {
           </h1>
 
           <div className="flex items-center gap-2.5">
-            <button className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-gray-200 transition-colors">
+            <button className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/4 hover:bg-white/8 border border-white/10 text-xs font-medium text-gray-200 transition-colors">
               <Calendar className="w-3.5 h-3.5 text-gray-400" />
               Last 30 Days
               <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
@@ -234,7 +234,7 @@ export default function DashboardPage() {
               <div className="w-full overflow-x-auto">
                 <svg
                   viewBox="0 0 880 200"
-                  className="w-full min-w-[680px] h-auto"
+                  className="w-full min-w-170 h-auto"
                 >
                   <defs>
                     {COMPUTED_CONNECTORS.map((conn, i) => (
