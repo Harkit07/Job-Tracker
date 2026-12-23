@@ -2,7 +2,17 @@
 
 Job Tracker is a full-stack application for organizing job applications, tracking application progress, preparing for interviews, and monitoring job-search activity.
 
-The project is built with Next.js 16 and React 19. Its main interface areas include authentication pages, an application board, a dashboard, and application detail views.
+The project is built with Next.js 16 and React 19. It includes landing, authentication, application board, dashboard, interview, settings, and application detail interfaces.
+
+## Features
+
+- User sign-in and registration interfaces
+- Kanban-style application board with drag-and-drop components
+- Dashboard analytics and application funnel views
+- Interview scheduling and tracking screens
+- Application data export endpoint
+- Automated reminder endpoint
+- PostgreSQL persistence through Prisma 7
 
 ## Tech Stack
 
@@ -20,13 +30,14 @@ The project is built with Next.js 16 and React 19. Its main interface areas incl
 
 ## Current Status
 
-The repository contains the initial Next.js application structure, UI directories, authentication placeholders, and API route paths. Core application behavior is still being implemented.
+The repository contains the application UI, route structure, authentication setup, Prisma configuration, server actions, validation modules, and API route shells. Several modules are still being connected to the database and authentication services.
 
-- Login and registration pages are present.
-- Application board, dashboard, and detail route shells are present.
-- Authentication, application, interview, statistics, Prisma, and validation modules are in place or being developed.
+- Landing, sign-in, and registration pages are implemented.
+- Application board, dashboard, interviews, settings, and detail routes are present.
 - Prisma 7 is configured for PostgreSQL.
-- Automated reminders and data export API route shells are present.
+- Application, interview, authentication, and statistics modules are available for further implementation.
+- Automated reminder and data export API routes are included.
+- Accounts are created through the sign-in and registration flows; no guest account is included.
 
 ## Getting Started
 
@@ -48,9 +59,10 @@ The repository contains the initial Next.js application structure, UI directorie
 
    ```env
    DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE"
+   AUTH_SECRET="generate-a-secure-random-secret"
    ```
 
-   Add any additional environment variables required by the authentication, Redis, email, or reminder integrations before using those features.
+   Add provider credentials and any Redis, email, or reminder integration variables required by the authentication and automation features before enabling them.
 
 3. Generate the Prisma client:
 
@@ -65,6 +77,15 @@ The repository contains the initial Next.js application structure, UI directorie
    ```
 
 5. Open [http://localhost:3000](http://localhost:3000).
+
+## Environment Variables
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL database connection string |
+| `AUTH_SECRET` | Secret used by Auth.js to sign and encrypt sessions |
+
+Environment variable names may need to match the provider configuration used in `src/lib/auth.ts` and the API routes.
 
 ## Available Scripts
 
@@ -84,7 +105,7 @@ The repository contains the initial Next.js application structure, UI directorie
 Job Tracker/
 ├── prisma/
 │   ├── schema.prisma             # PostgreSQL datasource and database models
-│   └── seed.ts                   # Optional database seed script
+│   └── seed.ts                   # Database seed placeholder
 ├── public/
 │   ├── file.svg
 │   ├── globe.svg
@@ -105,6 +126,10 @@ Job Tracker/
 │   │   │   │   └── page.tsx        # Kanban-style application board
 │   │   │   ├── dashboard/
 │   │   │   │   └── page.tsx        # Job-search dashboard
+│   │   │   ├── interviews/
+│   │   │   │   └── page.tsx        # Interview schedule and tracking
+│   │   │   ├── settings/
+│   │   │   │   └── page.tsx        # Account and application settings
 │   │   │   └── layout.tsx          # Shared authenticated layout
 │   │   ├── (auth)/                 # Public authentication routes
 │   │   │   ├── login/

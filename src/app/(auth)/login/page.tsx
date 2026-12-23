@@ -232,7 +232,6 @@ export default function LoginPage() {
                   <input
                     type={showPassword ? 'text' : 'password'}
                     placeholder="••••••••"
-                    defaultValue="password123"
                     className="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-white/3 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/60 transition-all"
                   />
                   <button

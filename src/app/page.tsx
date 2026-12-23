@@ -10,17 +10,12 @@ import {
   CalendarClock,
   Search,
   LayoutDashboard,
-  Users,
   FileText,
   Settings,
   Plus,
-  MoreHorizontal,
-  Bell,
-  Sparkles,
   Database,
   ShieldCheck,
   Zap,
-  CheckCircle2,
 } from "lucide-react";
 
 export default function LandingPage() {
@@ -49,9 +44,6 @@ export default function LandingPage() {
             <a href="#tech" className="hover:text-white transition-colors">
               Tech Stack
             </a>
-            <a href="#demo" className="hover:text-white transition-colors">
-              Board Demo
-            </a>
             <a href="#github" className="hover:text-white transition-colors">
               GitHub
             </a>
@@ -62,9 +54,12 @@ export default function LandingPage() {
 
           {/* CTA Buttons */}
           <div className="flex items-center gap-3">
-            <button className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition-colors shadow-[0_0_20px_rgba(37,99,235,0.3)]">
-              View Live Demo (Sign in as Guest)
-            </button>
+            <Link
+              href="/register"
+              className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition-colors shadow-[0_0_20px_rgba(37,99,235,0.3)]"
+            >
+              Get Started
+            </Link>
             <Link
               href="/register"
               className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 transition-colors"
@@ -100,15 +95,21 @@ export default function LandingPage() {
         </p>
 
         {/* Hero Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
-          <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition-all shadow-[0_0_30px_rgba(37,99,235,0.4)]">
-            Explore Demo Account
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <Link
+            href="/register"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition-all shadow-[0_0_30px_rgba(37,99,235,0.4)]"
+          >
+            Get Started Free
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </Link>
 
-          <button className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold rounded-xl bg-white text-gray-900 hover:bg-gray-100 transition-colors">
-            Sign Up - It's Free
-          </button>
+          <Link
+            href="/login"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold rounded-xl bg-white text-gray-900 hover:bg-gray-100 transition-colors"
+          >
+            Sign In
+          </Link>
 
           <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 transition-colors">
             <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
@@ -122,12 +123,6 @@ export default function LandingPage() {
             </div>
           </button>
         </div>
-
-        {/* Demo Credentials */}
-        <p className="text-xs text-gray-500 mb-16">
-          Demo credentials: demo@example.com / password123 • No credit card
-          required
-        </p>
 
         {/* Dashboard Mockup Container */}
         <div className="relative mx-auto max-w-5xl rounded-2xl border border-white/10 bg-[#0d111d] shadow-2xl overflow-hidden text-left">

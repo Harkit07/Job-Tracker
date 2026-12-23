@@ -14,7 +14,7 @@ import {
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [password, setPassword] = useState('Password123!');
+  const [password, setPassword] = useState('');
   const [agreeTerms, setAgreeTerms] = useState(false);
 
   return (
@@ -206,8 +206,7 @@ export default function RegisterPage() {
                 </label>
                 <input
                   type="text"
-                  placeholder="Harkit Singh"
-                  defaultValue="Harkit Singh"
+                  placeholder="Enter your full name"
                   className="w-full px-3 py-2 rounded-xl bg-white/3 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/60 transition-all"
                 />
               </div>
@@ -218,8 +217,7 @@ export default function RegisterPage() {
                 </label>
                 <input
                   type="email"
-                  placeholder="harkit@example.com"
-                  defaultValue="harkit@example.com"
+                  placeholder="you@example.com"
                   className="w-full px-3 py-2 rounded-xl bg-white/3 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/60 transition-all"
                 />
               </div>
@@ -265,7 +263,6 @@ export default function RegisterPage() {
                 <div className="relative">
                   <input
                     type={showConfirmPassword ? 'text' : 'password'}
-                    defaultValue="Password123!"
                     placeholder="••••••••••••"
                     className="w-full px-3 py-2 pr-9 rounded-xl bg-white/3 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/60 transition-all"
                   />
