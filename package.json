@@ -1,4 +1,3 @@
-
 {
   "name": "jobtracker",
   "version": "0.1.0",
@@ -7,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prisma:generate": "prisma generate --config prisma7.config.ts",
+    "prisma:migrate": "prisma migrate dev --config prisma7.config.ts",
+    "prisma:push": "prisma db push --config prisma7.config.ts",
+    "prisma:studio": "prisma studio --config prisma7.config.ts",
+    "postinstall": "prisma generate --config prisma7.config.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -22,6 +26,7 @@
     "@upstash/redis": "^1.41.1",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "cn": "^0.5.2",
     "dotenv": "^18.0.10",
     "lucide-react": "^1.94.0",
@@ -34,6 +39,7 @@
     "react-hook-form": "^7.93.0",
     "recharts": "^3.11.3",
     "shadcn": "^4.24.1",
+    "tailwind-merge": "^3.5.0",
     "tw-animate-css": "^1.5.0",
     "zod": "^4.6.7"
   },
