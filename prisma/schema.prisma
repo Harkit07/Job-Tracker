@@ -21,7 +21,6 @@ model User {
 model JobApplication {
   id         String      @id @default(cuid())
   userId     String?
-  user       User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
   company    String
   role       String
   location   String?
@@ -34,15 +33,15 @@ model JobApplication {
   source     String      @default("LinkedIn")
   notes      String?
   appliedAt  DateTime    @default(now())
-  interviews Interview[]
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
+  interviews Interview[]
+  user       User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Interview {
   id            String         @id @default(cuid())
   applicationId String
-  application   JobApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
   roundName     String
   interviewer   String?
   scheduledAt   DateTime
@@ -50,4 +49,5 @@ model Interview {
   prepNotes     String?
   completed     Boolean        @default(false)
   createdAt     DateTime       @default(now())
+  application   JobApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
 }
