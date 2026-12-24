@@ -1,9 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Kanban,
   BarChart3,
@@ -23,20 +22,31 @@ const NAV_ITEMS = [
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [globalQuery, setGlobalQuery] = useState("");
+
+  const handleGlobalSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = globalQuery.trim();
+    if (q) {
+      router.push(`/board?q=${encodeURIComponent(q)}`);
+    } else {
+      router.push("/board");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#060913] text-white font-sans flex flex-col">
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 h-16 border-b border-white/10 bg-[#080c17]/90 backdrop-blur-md">
         <div className="max-w-[1600px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Left: Brand + Search (Search shown on Board view) */}
+          {/* Left: Brand + Search */}
           <div className="flex items-center gap-8">
             <Link
               href="/board"
               className="flex items-center gap-2.5 shrink-0 group"
             >
               <div className="w-8 h-8 rounded-lg bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 group-hover:bg-blue-600/30 transition-colors">
-                {/* Target / Crosshair Icon */}
                 <svg
                   className="w-4 h-4"
                   viewBox="0 0 24 24"
@@ -54,15 +64,20 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </span>
             </Link>
 
-            {/* Global Search Input (visible on larger screens) */}
-            <div className="hidden md:flex items-center relative w-64 lg:w-80">
+            {/* Global Search Form */}
+            <form
+              onSubmit={handleGlobalSearch}
+              className="hidden md:flex items-center relative w-64 lg:w-80"
+            >
               <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 pointer-events-none" />
               <input
                 type="text"
+                value={globalQuery}
+                onChange={(e) => setGlobalQuery(e.target.value)}
                 placeholder="Search"
                 className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-white/4 border border-white/10 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/60 transition-all"
               />
-            </div>
+            </form>
           </div>
 
           {/* Center: Navigation Links */}
@@ -84,8 +99,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{item.label}</span>
-
-                  {/* Active Blue Underline */}
                   {isActive && (
                     <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-blue-500 rounded-t-full shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
                   )}
