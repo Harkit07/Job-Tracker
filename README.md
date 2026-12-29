@@ -1,6 +1,12 @@
+<p align="center">
+  <img src="public/Logo.png" alt="Job Tracker logo" width="160">
+</p>
+
 # Job Tracker
 
 Job Tracker is a Next.js application for managing job applications and interview progress.
+
+**Live app:** [job-tracker-one-weld.vercel.app](https://job-tracker-one-weld.vercel.app/)
 
 ## Features
 
