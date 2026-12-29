@@ -93,7 +93,7 @@ The reminder endpoint is `GET /api/cron/reminders`. When `CRON_SECRET` is set, s
 Authorization: Bearer <CRON_SECRET>
 ```
 
-No scheduler is configured in this repository. Configure an external scheduler to call the endpoint.
+`vercel.json` configures Vercel Cron to call this endpoint daily at 09:00 UTC. If deploying outside Vercel, configure an external scheduler.
 
 ## Seed data
 
