@@ -22,9 +22,11 @@ export const applicationSchema = z.object({
   salaryMax: z.number().nonnegative().optional(),
   jobUrl: z.union([z.url("Invalid URL"), z.literal("")]).optional(),
   source: z.enum(SOURCES),
-  followUpEnabled: z.boolean(),
+  followUpEnabled: z.boolean().optional().default(true),
   followUpDate: z.string().optional(),
   notes: z.string().optional(),
+  resumeText: z.string().optional(),
+  resumeFileName: z.string().optional(),
 });
 
 export type ApplicationInput = z.infer<typeof applicationSchema>;

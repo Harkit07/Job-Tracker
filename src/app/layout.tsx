@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
+import { SkeletonProvider } from "@/components/providers/SkeletonProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,13 +27,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
       <body
         className={`${inter.className} min-h-full flex flex-col`}
         suppressHydrationWarning
       >
-        {children}
+        <SkeletonProvider>{children}</SkeletonProvider>
       </body>
     </html>
   );

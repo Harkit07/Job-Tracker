@@ -8,40 +8,53 @@ datasource db {
 }
 
 model User {
-  id           String           @id @default(cuid())
-  name         String?
-  email        String           @unique
-  passwordHash String?
-  role         String           @default("MCA Student / Job Seeker")
-  createdAt    DateTime         @default(now())
-  updatedAt    DateTime         @updatedAt
-  applications JobApplication[]
+  id             String           @id @default(cuid())
+  name           String?
+  email          String           @unique
+  passwordHash   String?
+  image          String?
+  role           String           @default("MCA Student / Job Seeker")
+  emailReminders Boolean          @default(true)
+  dailySummary   Boolean          @default(true)
+  reminderTiming String           @default("7 days after applying")
+  defaultJobType String           @default("Remote")
+  currency       String           @default("USD ($)")
+  resumeText     String?
+  resumeFileName String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  applications   JobApplication[]
 }
 
 model JobApplication {
-  id         String      @id @default(cuid())
-  userId     String?
-  company    String
-  role       String
-  location   String?
-  jobType    String      @default("Remote")
-  status     String      @default("Applied")
-  position   Float       @default(1000)
-  salaryMin  Int?
-  salaryMax  Int?
-  jobUrl     String?
-  source     String      @default("LinkedIn")
-  notes      String?
-  appliedAt  DateTime    @default(now())
-  createdAt  DateTime    @default(now())
-  updatedAt  DateTime    @updatedAt
-  interviews Interview[]
-  user       User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id              String      @id @default(cuid())
+  userId          String?
+  user            User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company         String
+  role            String
+  location        String?
+  jobType         String      @default("Remote")
+  status          String      @default("Applied")
+  position        Float       @default(1000)
+  salaryMin       Int?
+  salaryMax       Int?
+  jobUrl          String?
+  source          String      @default("LinkedIn")
+  notes           String?
+  followUpEnabled Boolean     @default(true)
+  followUpDate    DateTime?
+  resumeText      String?
+  resumeFileName  String?
+  appliedAt       DateTime    @default(now())
+  interviews      Interview[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
 }
 
 model Interview {
   id            String         @id @default(cuid())
   applicationId String
+  application   JobApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
   roundName     String
   interviewer   String?
   scheduledAt   DateTime
@@ -49,5 +62,4 @@ model Interview {
   prepNotes     String?
   completed     Boolean        @default(false)
   createdAt     DateTime       @default(now())
-  application   JobApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
 }

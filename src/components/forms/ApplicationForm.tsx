@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Calendar, Check, Loader2 } from "lucide-react";
+import { X, Calendar, Check, Loader2, Upload } from "lucide-react";
 import {
   ApplicationInput,
   applicationSchema,
@@ -23,13 +23,15 @@ const DEFAULTS: ApplicationInput = {
   jobType: "Remote",
   status: "Applied",
   applicationDate: new Date().toISOString().split("T")[0]!,
-  salaryMin: 90000,
-  salaryMax: 140000,
+  salaryMin: undefined,
+  salaryMax: undefined,
   jobUrl: "",
   source: "LinkedIn",
   followUpEnabled: true,
   followUpDate: "",
   notes: "",
+  resumeText: "",
+  resumeFileName: "",
 };
 
 export function ApplicationForm({
@@ -47,7 +49,6 @@ export function ApplicationForm({
       : {}),
     ...initialData,
   }));
-
   const [errors, setErrors] = useState<
     Partial<Record<keyof ApplicationInput, string>>
   >({});
@@ -59,8 +60,7 @@ export function ApplicationForm({
     key: K,
     value: ApplicationInput[K],
   ) => {
-    setForm((prev: ApplicationInput) => ({ ...prev, [key]: value }));
-
+    setForm((prev) => ({ ...prev, [key]: value }));
     if (errors[key]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -70,17 +70,41 @@ export function ApplicationForm({
     }
   };
 
+  const handleCvUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    update("resumeFileName", file.name);
+
+    if (
+      file.type === "text/plain" ||
+      file.name.endsWith(".md") ||
+      file.name.endsWith(".txt")
+    ) {
+      const text = await file.text();
+      update("resumeText", text.slice(0, 4000));
+      update(
+        "notes",
+        `${form.notes ? form.notes + "\n" : ""}[Imported CV: ${file.name}]\n${text.slice(0, 800)}`,
+      );
+    } else {
+      // For PDF/DOCX store file name and prompt user note; browser reads binary safely
+      update("resumeText", `Uploaded CV file: ${file.name}`);
+      update(
+        "notes",
+        `${form.notes ? form.notes + "\n" : ""}CV attached: ${file.name}`,
+      );
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     const parsed = applicationSchema.safeParse(form);
     if (!parsed.success) {
       const fieldErrors: Partial<Record<keyof ApplicationInput, string>> = {};
-      parsed.error.issues.forEach((issue: any) => {
+      parsed.error.issues.forEach((issue) => {
         const field = issue.path[0] as keyof ApplicationInput | undefined;
-        if (field) {
-          fieldErrors[field] = issue.message;
-        }
+        if (field) fieldErrors[field] = issue.message;
       });
       setErrors(fieldErrors);
       return;
@@ -98,16 +122,13 @@ export function ApplicationForm({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-[2px] p-4 overflow-y-auto">
       <div className="relative w-full max-w-[760px] rounded-2xl bg-[#111827] border border-white/10 shadow-2xl text-white my-8">
-        {/* Header */}
         <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-white/10">
           <div>
-            <h2 className="text-lg font-semibold text-white leading-tight">
+            <h2 className="text-lg font-semibold">
               {mode === "edit" ? "Edit Application" : "Add New Application"}
             </h2>
             <p className="text-xs text-gray-400 mt-1">
-              {mode === "edit"
-                ? "Update this job opportunity. All fields are type-safe and validated."
-                : "Track a new job opportunity. All fields are type-safe and validated."}
+              Track a job opportunity. All fields are type-safe and validated.
             </p>
           </div>
           <button
@@ -119,13 +140,11 @@ export function ApplicationForm({
           </button>
         </div>
 
-        {/* Body */}
         <form onSubmit={handleSubmit}>
           <div className="px-6 py-5 grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
-            {/* Company Name */}
             <div>
               <label className="block text-xs font-medium text-white mb-0.5">
-                Company Name <span className="text-red-400">*</span>
+                Company Name *
               </label>
               <span className="block text-[11px] text-gray-400 mb-1.5">
                 e.g. Vercel
@@ -144,10 +163,9 @@ export function ApplicationForm({
               )}
             </div>
 
-            {/* Job Title */}
             <div>
               <label className="block text-xs font-medium text-white mb-0.5">
-                Job Title / Role <span className="text-red-400">*</span>
+                Job Title / Role *
               </label>
               <span className="block text-[11px] text-gray-400 mb-1.5">
                 e.g. Software Engineer
@@ -166,31 +184,23 @@ export function ApplicationForm({
               )}
             </div>
 
-            {/* Location */}
             <div>
               <label className="block text-xs font-medium text-white mb-0.5">
                 Location
               </label>
-              <span className="block text-[11px] text-gray-400 mb-1.5">
-                e.g. Remote, New York, Hybrid
-              </span>
               <input
                 type="text"
-                value={form.location}
+                value={form.location ?? ""}
                 onChange={(e) => update("location", e.target.value)}
                 placeholder="San Francisco, CA / Remote"
                 className="w-full px-3 py-2 rounded-lg bg-[#161f30] border border-white/10 text-xs text-white"
               />
             </div>
 
-            {/* Job Type */}
             <div>
               <label className="block text-xs font-medium text-white mb-0.5">
-                Job Type <span className="text-red-400">*</span>
+                Job Type *
               </label>
-              <span className="block text-[11px] text-gray-400 mb-1.5">
-                Job Type
-              </span>
               <select
                 value={form.jobType}
                 onChange={(e) =>
@@ -207,17 +217,16 @@ export function ApplicationForm({
               </select>
             </div>
 
-            {/* Status */}
             <div>
               <label className="block text-xs font-medium text-white mb-0.5">
-                Status <span className="text-red-400">*</span>
+                Status *
               </label>
               <select
                 value={form.status}
                 onChange={(e) =>
                   update("status", e.target.value as ApplicationInput["status"])
                 }
-                className="w-full mt-1 px-3 py-2 rounded-lg bg-[#161f30] border border-white/10 text-xs text-white"
+                className="w-full px-3 py-2 rounded-lg bg-[#161f30] border border-white/10 text-xs text-white"
               >
                 <option value="Wishlist">Wishlist</option>
                 <option value="Applied">Applied</option>
@@ -227,7 +236,6 @@ export function ApplicationForm({
               </select>
             </div>
 
-            {/* Application Date */}
             <div>
               <label className="block text-xs font-medium text-white mb-2">
                 Application Date
@@ -243,69 +251,63 @@ export function ApplicationForm({
               </div>
             </div>
 
-            {/* Salary Min */}
             <div>
               <label className="block text-xs font-medium text-white mb-0.5">
                 Salary Range (Min)
               </label>
-              <span className="block text-[11px] text-gray-400 mb-1.5">
-                e.g. 90000
-              </span>
               <div className="relative flex items-center">
                 <span className="absolute left-3 text-xs text-gray-400">$</span>
                 <input
                   type="number"
                   value={form.salaryMin ?? ""}
-                  onChange={(e) => update("salaryMin", Number(e.target.value))}
+                  onChange={(e) =>
+                    update(
+                      "salaryMin",
+                      e.target.value ? Number(e.target.value) : undefined,
+                    )
+                  }
                   className="w-full pl-6 pr-3 py-2 rounded-lg bg-[#161f30] border border-white/10 text-xs text-white"
                 />
               </div>
             </div>
 
-            {/* Salary Max */}
             <div>
               <label className="block text-xs font-medium text-white mb-0.5">
                 Salary Range (Max)
               </label>
-              <span className="block text-[11px] text-gray-400 mb-1.5">
-                e.g. 140000
-              </span>
               <div className="relative flex items-center">
                 <span className="absolute left-3 text-xs text-gray-400">$</span>
                 <input
                   type="number"
                   value={form.salaryMax ?? ""}
-                  onChange={(e) => update("salaryMax", Number(e.target.value))}
+                  onChange={(e) =>
+                    update(
+                      "salaryMax",
+                      e.target.value ? Number(e.target.value) : undefined,
+                    )
+                  }
                   className="w-full pl-6 pr-3 py-2 rounded-lg bg-[#161f30] border border-white/10 text-xs text-white"
                 />
               </div>
             </div>
 
-            {/* Job URL */}
             <div>
               <label className="block text-xs font-medium text-white mb-0.5">
                 Job Post URL
               </label>
-              <span className="block text-[11px] text-gray-400 mb-1.5">
-                https://...
-              </span>
               <input
                 type="url"
-                value={form.jobUrl}
+                value={form.jobUrl ?? ""}
                 onChange={(e) => update("jobUrl", e.target.value)}
-                placeholder="https://vercel.com/careers/nextjs-engineer"
+                placeholder="https://..."
                 className="w-full px-3 py-2 rounded-lg bg-[#161f30] border border-white/10 text-xs text-white"
               />
             </div>
 
-            {/* Source */}
             <div>
               <label className="block text-xs font-medium text-white mb-0.5">
                 Source
               </label>
-              <span className="block text-[11px] text-gray-400 mb-1.5">
-                e.g. LinkedIn, Referral, Direct
-              </span>
               <select
                 value={form.source}
                 onChange={(e) =>
@@ -320,7 +322,24 @@ export function ApplicationForm({
               </select>
             </div>
 
-            {/* Follow-up Toggle */}
+            <div className="md:col-span-2">
+              <label className="block text-xs font-medium text-white mb-1">
+                Import CV / Resume
+              </label>
+              <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-200 cursor-pointer hover:bg-white/10">
+                <Upload className="w-3.5 h-3.5" />
+                {form.resumeFileName
+                  ? form.resumeFileName
+                  : "Upload CV (.txt, .md, .pdf)"}
+                <input
+                  type="file"
+                  accept=".txt,.md,.pdf,.doc,.docx"
+                  onChange={handleCvUpload}
+                  className="hidden"
+                />
+              </label>
+            </div>
+
             <div className="md:col-span-2">
               <label className="block text-xs font-medium text-white mb-1.5">
                 Follow-up Reminder Date
@@ -331,41 +350,35 @@ export function ApplicationForm({
                   onClick={() =>
                     update("followUpEnabled", !form.followUpEnabled)
                   }
-                  className={`w-8 h-4 rounded-full p-0.5 transition-colors ${
-                    form.followUpEnabled ? "bg-blue-600" : "bg-white/20"
-                  }`}
+                  className={`w-8 h-4 rounded-full p-0.5 transition-colors ${form.followUpEnabled ? "bg-blue-600" : "bg-white/20"}`}
                 >
                   <div
-                    className={`w-3 h-3 rounded-full bg-white transition-transform ${
-                      form.followUpEnabled ? "translate-x-4" : "translate-x-0"
-                    }`}
+                    className={`w-3 h-3 rounded-full bg-white transition-transform ${form.followUpEnabled ? "translate-x-4" : "translate-x-0"}`}
                   />
                 </button>
-                <span className="text-xs text-gray-200">
-                  Oct 22, 2026{" "}
-                  <span className="text-gray-400">(7 days after applied)</span>
-                </span>
+                <input
+                  type="date"
+                  value={form.followUpDate ?? ""}
+                  onChange={(e) => update("followUpDate", e.target.value)}
+                  className="px-3 py-1 rounded-lg bg-[#161f30] border border-white/10 text-xs text-white [color-scheme:dark]"
+                />
               </div>
             </div>
 
-            {/* Notes */}
             <div className="md:col-span-2">
               <label className="block text-xs font-medium text-white mb-0.5">
                 Notes / Job Description
               </label>
-              <span className="block text-[11px] text-gray-400 mb-1.5">
-                Key skills, contact person, interview notes...
-              </span>
               <textarea
                 rows={3}
-                value={form.notes}
+                value={form.notes ?? ""}
                 onChange={(e) => update("notes", e.target.value)}
+                placeholder="Key skills, contact person, interview notes..."
                 className="w-full px-3 py-2 rounded-lg bg-[#161f30] border border-white/10 text-xs text-white"
               />
             </div>
           </div>
 
-          {/* Footer */}
           <div className="flex items-center justify-between px-6 py-4 border-t border-white/10 bg-[#0d1424]/60 rounded-b-2xl">
             <div className="flex items-center gap-1.5 text-[11px] text-gray-400">
               <Check className="w-3.5 h-3.5 text-emerald-400" />

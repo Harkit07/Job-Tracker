@@ -1,59 +1,41 @@
-import React from 'react';
+import React from "react";
+import Skeleton from "react-loading-skeleton";
 
-export default function Loading() {
+export default function RootLoading() {
   return (
-    <div className="min-h-screen bg-[#060913] text-white p-6 sm:p-8">
+    <div className="min-h-screen bg-[#070913] text-white p-6 sm:p-8">
       <div className="max-w-7xl mx-auto">
-        {/* Top Navbar Skeleton */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-white/5" />
-            <div className="h-4 w-36 bg-white/5 rounded" />
-          </div>
+        <div className="flex items-center justify-between h-16 border-b border-white/5 mb-16">
           <div className="flex items-center gap-2">
-            <div className="h-7 w-20 bg-white/5 rounded-lg" />
-            <div className="h-7 w-24 bg-white/5 rounded-lg" />
+            <Skeleton width={32} height={32} borderRadius={8} />
+            <Skeleton width={110} height={20} />
+          </div>
+          <div className="hidden md:flex items-center gap-6">
+            <Skeleton width={64} height={16} />
+            <Skeleton width={80} height={16} />
+            <Skeleton width={60} height={16} />
+            <Skeleton width={50} height={16} />
+          </div>
+          <div className="flex items-center gap-3">
+            <Skeleton width={112} height={36} borderRadius={8} />
+            <Skeleton width={140} height={36} borderRadius={8} />
           </div>
         </div>
 
-        {/* Filter Bar Skeleton */}
-        <div className="flex items-center justify-between gap-4 mb-6">
-          <div className="flex items-center gap-3 flex-1">
-            <div className="h-9 w-28 bg-white/3 border border-white/5 rounded-lg" />
-            <div className="h-9 w-44 bg-white/3 border border-white/5 rounded-lg" />
+        <div className="flex flex-col items-center text-center space-y-5 mb-16">
+          <Skeleton width={280} height={28} borderRadius={999} />
+          <Skeleton width={640} height={48} />
+          <Skeleton width={480} height={48} />
+          <Skeleton width={520} height={20} />
+          <div className="flex gap-4 pt-4">
+            <Skeleton width={176} height={48} borderRadius={12} />
+            <Skeleton width={140} height={48} borderRadius={12} />
+            <Skeleton width={160} height={48} borderRadius={12} />
           </div>
-          <div className="h-9 w-28 bg-white/3 border border-white/5 rounded-lg" />
         </div>
 
-        {/* Kanban Columns Skeleton */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {['Wishlist', 'Applied', 'Interview'].map((col) => (
-            <div
-              key={col}
-              className="bg-white/2 border border-white/5 rounded-xl p-4 space-y-4"
-            >
-              <div className="text-xs font-semibold text-gray-300 mb-2">
-                {col}
-              </div>
-
-              {[1, 2, 3].map((card) => (
-                <div
-                  key={card}
-                  className="bg-[#0d1220]/90 border border-white/10 rounded-xl p-4 space-y-3 animate-pulse"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-6 h-6 rounded bg-white/10" />
-                    <div className="h-3 w-32 bg-white/10 rounded" />
-                  </div>
-                  <div className="h-2.5 w-24 bg-white/5 rounded" />
-                  <div className="flex items-center justify-between pt-2">
-                    <div className="h-2 w-16 bg-white/5 rounded" />
-                    <div className="h-5 w-12 bg-white/5 rounded-full" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ))}
+        <div className="max-w-5xl mx-auto rounded-2xl border border-white/10 bg-[#0d111d] p-5 h-[420px]">
+          <Skeleton height="100%" borderRadius={12} />
         </div>
       </div>
     </div>
