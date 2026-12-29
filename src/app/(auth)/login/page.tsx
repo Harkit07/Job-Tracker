@@ -47,7 +47,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[#060913] text-white font-sans flex items-center justify-center p-4 relative overflow-hidden">
-      <div className="fixed inset-0 bg-[linear-gradient(to_right,#1f293715_1px,transparent_1px),linear-gradient(to_bottom,#1f293715_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
+      <div className="fixed inset-0 bg-[linear-gradient(to_right,#1f293715_1px,transparent_1px),linear-gradient(to_bottom,#1f293715_1px,transparent_1px)] bg-size[3rem_3rem] pointer-events-none" />
       <div className="relative z-10 w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Column */}
         <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
@@ -63,7 +63,7 @@ export default function LoginPage() {
             Track your job search journey like a pro
           </p>
 
-          <div className="w-full max-w-md bg-white/[0.02] border border-white/10 rounded-xl p-5 mb-6 text-left">
+          <div className="w-full max-w-md bg-white/2 border border-white/10 rounded-xl p-5 mb-6 text-left">
             <p className="text-sm text-gray-300 leading-relaxed mb-3">
               “Built for students & job seekers aiming to streamline their
               placement search with type-safe, automated tracking.”

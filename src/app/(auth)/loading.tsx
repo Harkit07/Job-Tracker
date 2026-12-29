@@ -16,7 +16,7 @@ export default function AuthLoading() {
             <Skeleton height={144} borderRadius={12} />
             <Skeleton height={144} borderRadius={12} />
           </div>
-          <div className="rounded-xl bg-white/[0.02] border border-white/10 p-5 max-w-md space-y-3">
+          <div className="rounded-xl bg-white/2 border border-white/10 p-5 max-w-md space-y-3">
             <Skeleton width="100%" height={12} />
             <Skeleton width="80%" height={12} />
             <Skeleton width={110} height={12} />
