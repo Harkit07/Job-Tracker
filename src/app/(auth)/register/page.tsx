@@ -65,7 +65,7 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen bg-[#060913] text-white flex items-center justify-center p-4 relative overflow-hidden">
-      <div className="fixed inset-0 bg-[linear-gradient(to_right,#1f293715_1px,transparent_1px),linear-gradient(to_bottom,#1f293715_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
+      <div className="fixed inset-0 bg-[linear-gradient(to_right,#1f293715_1px,transparent_1px),linear-gradient(to_bottom,#1f293715_1px,transparent_1px)] bg-size[3rem_3rem] pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left */}
