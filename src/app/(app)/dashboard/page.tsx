@@ -23,7 +23,7 @@ async function DashboardData() {
 
   return (
     <div className="min-h-screen bg-[#060913] text-white px-4 sm:px-6 lg:px-8 py-6">
-      <div className="max-w-[1400px] mx-auto">
+      <div className="max-w-350 mx-auto">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold">Dashboard &amp; Analytics</h1>
           <a

@@ -4,7 +4,7 @@ import Skeleton from "react-loading-skeleton";
 export default function AppLoading() {
   return (
     <div className="min-h-screen bg-[#060913] text-white p-6 sm:p-8">
-      <div className="max-w-[1400px] mx-auto space-y-6">
+      <div className="max-w-350 mx-auto space-y-6">
         <div className="space-y-2">
           <Skeleton width={220} height={28} />
           <Skeleton width={320} height={16} />

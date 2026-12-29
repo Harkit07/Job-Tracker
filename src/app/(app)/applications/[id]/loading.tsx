@@ -4,7 +4,7 @@ import Skeleton from "react-loading-skeleton";
 export default function ApplicationDetailLoading() {
   return (
     <div className="min-h-screen bg-[#060913] text-white px-4 sm:px-6 lg:px-8 py-6">
-      <div className="max-w-[1400px] mx-auto">
+      <div className="max-w-350 mx-auto">
         <Skeleton width={192} height={12} className="mb-4" />
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10 mb-6">
