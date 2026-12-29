@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Calendar, CheckCircle2, Plus, Trash2, Check } from "lucide-react";
+import { CheckCircle2, Plus, Trash2, Check } from "lucide-react";
 import { InterviewForm } from "@/components/forms/InterviewForm";
 import {
   createInterview,

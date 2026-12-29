@@ -37,7 +37,7 @@ export default function AuthLoading() {
               <Skeleton width={256} height={12} />
             </div>
 
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-white/[0.04]">
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-white/4">
               <Skeleton height={32} borderRadius={8} />
               <Skeleton height={32} borderRadius={8} />
             </div>

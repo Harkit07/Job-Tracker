@@ -34,7 +34,7 @@ export default function RootLoading() {
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto rounded-2xl border border-white/10 bg-[#0d111d] p-5 h-[420px]">
+        <div className="max-w-5xl mx-auto rounded-2xl border border-white/10 bg-[#0d111d] p-5 h-105">
           <Skeleton height="100%" borderRadius={12} />
         </div>
       </div>

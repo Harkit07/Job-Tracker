@@ -117,7 +117,7 @@ export function InterviewForm({
               onChange={(e) =>
                 setForm({ ...form, scheduledAt: e.target.value })
               }
-              className="w-full px-3 py-2 rounded-lg bg-[#161f30] border border-white/10 text-xs [color-scheme:dark]"
+              className="w-full px-3 py-2 rounded-lg bg-[#161f30] border border-white/10 text-xs scheme-dark"
             />
           </div>
 

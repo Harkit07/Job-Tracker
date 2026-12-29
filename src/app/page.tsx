@@ -75,7 +75,7 @@ export default function LandingPage() {
         {/* Tech Stack Pill */}
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-950/40 border border-blue-500/20 text-xs text-blue-300 mb-8">
           <Rocket className="w-3.5 h-3.5 text-blue-400" />
-          <span>Next.js 14 App Router • PostgreSQL • Auth.js • Zod</span>
+          <span>Next.js 16 App Router • PostgreSQL • Auth.js • Zod</span>
         </div>
 
         {/* Main Heading */}
@@ -89,9 +89,9 @@ export default function LandingPage() {
 
         {/* Subheading */}
         <p className="max-w-2xl mx-auto text-gray-400 text-base sm:text-lg mb-10 leading-relaxed">
-          A production-grade, type-safe application tracker with drag-and-drop
-          Kanban, live dashboard analytics, and automated follow-up reminders.
-          Built for MCA students & developers.
+          An application tracker with a status-based board, dashboard summaries,
+          interview tracking, and email follow-up reminders. Built for MCA
+          students &amp; developers.
         </p>
 
         {/* Hero Buttons */}
@@ -325,11 +325,11 @@ export default function LandingPage() {
                 <Kanban className="w-5 h-5" />
               </div>
               <h3 className="text-base font-semibold mb-2">
-                Drag-and-Drop Kanban
+                Application Status Board
               </h3>
               <p className="text-sm text-gray-400 leading-relaxed">
-                Optimistic UI updates with dnd-kit and fractional positioning in
-                PostgreSQL.
+                Organize applications by status and update their progress from
+                the board.
               </p>
             </div>
 
@@ -343,7 +343,7 @@ export default function LandingPage() {
               </h3>
               <p className="text-sm text-gray-400 leading-relaxed">
                 Conversion funnel, weekly application velocity, and interview
-                rates powered by Recharts.
+                rates based on your application data.
               </p>
             </div>
 
@@ -357,7 +357,7 @@ export default function LandingPage() {
               </h3>
               <p className="text-sm text-gray-400 leading-relaxed">
                 Log interview rounds, notes, and receive automated follow-up
-                alerts via Resend & Vercel Cron.
+                reminders sent through the configured SMTP server.
               </p>
             </div>
           </div>
@@ -393,12 +393,12 @@ export default function LandingPage() {
             </span>
             <span className="text-gray-700">•</span>
             <span className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
-              <Zap className="w-3.5 h-3.5 text-yellow-400" /> Vitest
+              <Zap className="w-3.5 h-3.5 text-yellow-400" /> Zod
             </span>
             <span className="text-gray-700">•</span>
             <span className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />{" "}
-              Playwright
+              NextAuth
             </span>
           </div>
           <p className="text-xs text-gray-600">

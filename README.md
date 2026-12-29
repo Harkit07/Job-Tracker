@@ -1,53 +1,30 @@
 # Job Tracker
 
-Job Tracker is a full-stack application for organizing job applications, tracking application progress, preparing for interviews, and monitoring job-search activity.
-
-The project is built with Next.js 16 and React 19. It includes landing, authentication, application board, dashboard, interview, settings, and application detail interfaces.
+Job Tracker is a Next.js application for managing job applications and interview progress.
 
 ## Features
 
-- User sign-in and registration interfaces
-- Kanban-style application board with drag-and-drop components
-- Dashboard analytics and application funnel views
-- Interview scheduling and tracking screens
-- Application data export endpoint
-- Automated reminder endpoint
-- PostgreSQL persistence through Prisma 7
+- Sign in with GitHub, Google, or email and password.
+- Track applications on a board and update their status.
+- Review application statistics on a dashboard.
+- Schedule and track interviews.
+- View application details.
+- Manage profile and reminder preferences in settings.
+- Export application data as CSV.
+- Send interview and follow-up reminders through an email endpoint.
 
-## Tech Stack
+## Tech stack
 
-- Next.js 16 with the App Router
-- React 19 and TypeScript
-- Tailwind CSS 4
-- Prisma 7 with PostgreSQL
+- Next.js 16 App Router, React 19, and TypeScript
 - NextAuth
-- React Hook Form and Zod
-- TanStack Query
-- Recharts
-- dnd-kit
-- Vitest and Playwright
-- ESLint and Prettier
+- Prisma 7 with PostgreSQL and the `pg` adapter
+- Tailwind CSS 4
+- Zod, bcryptjs, Nodemailer, and Lucide React
+- Prisma CLI, ESLint, Prettier, and `tsx`
 
-## Current Status
+## Setup
 
-The repository contains the application UI, route structure, authentication setup, Prisma configuration, server actions, validation modules, and API route shells. Several modules are still being connected to the database and authentication services.
-
-- Landing, sign-in, and registration pages are implemented.
-- Application board, dashboard, interviews, settings, and detail routes are present.
-- Prisma 7 is configured for PostgreSQL.
-- Application, interview, authentication, and statistics modules are available for further implementation.
-- Automated reminder and data export API routes are included.
-- Accounts are created through the sign-in and registration flows; no guest account is included.
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 20 or later
-- npm
-- A PostgreSQL database
-
-### Installation
+Requirements: Node.js, npm, and a PostgreSQL database.
 
 1. Install dependencies:
 
@@ -55,142 +32,104 @@ The repository contains the application UI, route structure, authentication setu
    npm install
    ```
 
-2. Create a `.env` file in the project root and add your PostgreSQL connection string:
-
-   ```env
-   DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE"
-   AUTH_SECRET="generate-a-secure-random-secret"
-   ```
-
-   Add provider credentials and any Redis, email, or reminder integration variables required by the authentication and automation features before enabling them.
-
+2. Create a `.env` file in the repository root and set the required variables from the table below.
 3. Generate the Prisma client:
 
    ```bash
-   npx prisma generate
+   npm run prisma:generate
    ```
 
-4. Start the development server:
+4. Apply the Prisma schema to your database:
+
+   ```bash
+   npm run prisma:push
+   ```
+
+5. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-5. Open [http://localhost:3000](http://localhost:3000).
+   The app is available at [http://localhost:3000](http://localhost:3000).
 
-## Environment Variables
+## Environment variables
 
-| Variable | Purpose |
+| Variable | Required? | Default | Purpose |
+| --- | --- | --- | --- |
+| `DATABASE_URL` | Yes | None | PostgreSQL connection string. |
+| `AUTH_SECRET` | Yes in production | None | Secret used by Auth.js. |
+| `AUTH_GITHUB_ID` | Optional | None | GitHub OAuth client ID; configure with its secret to enable GitHub sign-in. |
+| `AUTH_GITHUB_SECRET` | Optional | None | GitHub OAuth client secret. |
+| `AUTH_GOOGLE_ID` | Optional | None | Google OAuth client ID; configure with its secret to enable Google sign-in. |
+| `AUTH_GOOGLE_SECRET` | Optional | None | Google OAuth client secret. |
+| `SMTP_HOST` | Optional | `smtp.gmail.com` | SMTP server hostname. |
+| `SMTP_PORT` | Optional | `587` | SMTP server port; port `465` enables secure transport. |
+| `SMTP_USER` | Optional | None | SMTP username; required with `SMTP_PASS` to send email. |
+| `SMTP_PASS` | Optional | None | SMTP password; required with `SMTP_USER` to send email. |
+| `EMAIL_FROM` | Optional | `SMTP_USER` | Sender address for reminder emails. |
+| `CRON_SECRET` | Optional | None | Bearer token required by the reminder endpoint when set. |
+| `NEXT_PUBLIC_APP_URL` | Optional | `http://localhost:3000` | Base URL used in reminder email links. |
+
+## NPM scripts
+
+| Script | Command |
 | --- | --- |
-| `DATABASE_URL` | PostgreSQL database connection string |
-| `AUTH_SECRET` | Secret used by Auth.js to sign and encrypt sessions |
+| `dev` | `next dev` |
+| `build` | `next build` |
+| `start` | `next start` |
+| `lint` | `eslint` |
+| `prisma:generate` | `prisma generate --config prisma7.config.ts` |
+| `prisma:migrate` | `prisma migrate dev --config prisma7.config.ts` |
+| `prisma:push` | `prisma db push --config prisma7.config.ts` |
+| `prisma:studio` | `prisma studio --config prisma7.config.ts` |
+| `postinstall` | `prisma generate --config prisma7.config.ts` |
 
-Environment variable names may need to match the provider configuration used in `src/lib/auth.ts` and the API routes.
+## Email reminders
 
-## Available Scripts
+The reminder endpoint is `GET /api/cron/reminders`. When `CRON_SECRET` is set, send it as:
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Next.js development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Start the production server |
-| `npm run lint` | Run ESLint |
-| `npx prisma generate` | Generate the Prisma client |
-| `npx prisma migrate dev` | Create and apply a development migration |
-| `npx prisma studio` | Open Prisma Studio |
-
-## Project Structure
-
-```text
-Job Tracker/
-├── prisma/
-│   ├── schema.prisma             # PostgreSQL datasource and database models
-│   └── seed.ts                   # Database seed placeholder
-├── public/
-│   ├── file.svg
-│   ├── globe.svg
-│   ├── next.svg
-│   ├── vercel.svg
-│   └── window.svg
-├── src/
-│   ├── actions/
-│   │   ├── application.actions.ts  # Application CRUD and workflow server actions
-│   │   ├── auth.actions.ts         # Authentication server actions
-│   │   └── interview.actions.ts    # Interview scheduling and management actions
-│   ├── app/
-│   │   ├── (app)/                  # Authenticated application routes
-│   │   │   ├── applications/
-│   │   │   │   └── [id]/
-│   │   │   │       └── page.tsx    # Application detail page
-│   │   │   ├── board/
-│   │   │   │   └── page.tsx        # Kanban-style application board
-│   │   │   ├── dashboard/
-│   │   │   │   └── page.tsx        # Job-search dashboard
-│   │   │   ├── interviews/
-│   │   │   │   └── page.tsx        # Interview schedule and tracking
-│   │   │   ├── settings/
-│   │   │   │   └── page.tsx        # Account and application settings
-│   │   │   └── layout.tsx          # Shared authenticated layout
-│   │   ├── (auth)/                 # Public authentication routes
-│   │   │   ├── login/
-│   │   │   │   └── page.tsx        # Login page
-│   │   │   └── register/
-│   │   │       └── page.tsx        # Registration page
-│   │   ├── api/
-│   │   │   ├── auth/
-│   │   │   │   └── [...nextauth]/
-│   │   │   │       └── route.ts  # NextAuth API handler
-│   │   │   ├── cron/
-│   │   │   │   └── reminders/
-│   │   │   │       └── route.ts    # Scheduled reminder endpoint
-│   │   │   └── export/
-│   │   │       └── route.ts        # Application data export endpoint
-│   │   ├── error.tsx               # Application error UI
-│   │   ├── globals.css             # Global styles and Tailwind configuration
-│   │   ├── icon.png                # Application icon
-│   │   ├── layout.tsx              # Root layout and global fonts
-│   │   ├── not-found.tsx           # Custom 404 page
-│   │   └── page.tsx                # Public landing page
-│   ├── components/
-│   │   ├── board/                  # Board and drag-and-drop components
-│   │   │   ├── Board.tsx
-│   │   │   ├── Card.tsx
-│   │   │   └── Column.tsx
-│   │   ├── charts/                 # Dashboard charts
-│   │   │   ├── Funnel.tsx
-│   │   │   └── WeeklyBar.tsx
-│   │   ├── forms/                  # Application and interview forms
-│   │   │   ├── ApplicationForm.tsx
-│   │   │   └── InterviewForm.tsx
-│   │   └── ui/                     # Reusable UI components
-│   │       ├── button.tsx
-│   │       └── input.tsx
-│   ├── lib/
-│   │   ├── auth.ts                 # Authentication configuration
-│   │   ├── prisma.ts               # Prisma client
-│   │   ├── position.ts             # Kanban positioning helpers
-│   │   ├── stats.ts                # Dashboard statistics
-│   │   ├── utils.ts                # Shared utility functions
-│   │   └── validators/
-│   │       ├── application.ts      # Application validation schemas
-│   │       ├── auth.ts             # Authentication validation schemas
-│   │       └── interview.ts        # Interview validation schemas
-│   └── proxy.ts                    # Next.js request proxy configuration
-├── .env                            # Local environment variables
-├── AGENTS.md                       # Repository-specific agent instructions
-├── components.json                 # shadcn/ui configuration
-├── eslint.config.mjs               # ESLint configuration
-├── next.config.ts                  # Next.js configuration
-├── next-env.d.ts                   # Generated Next.js types
-├── package.json                    # Dependencies and npm scripts
-├── package-lock.json               # npm dependency lockfile
-├── prisma7.config.ts               # Prisma 7 datasource configuration
-├── skills-lock.json                # Installed project skills
-└── tsconfig.json                   # TypeScript configuration
+```http
+Authorization: Bearer <CRON_SECRET>
 ```
 
-## Development Notes
+No scheduler is configured in this repository. Configure an external scheduler to call the endpoint.
 
-- TypeScript strict mode is enabled.
-- The Prisma client is generated in `src/generated/prisma`.
-- Prisma configuration is defined in `prisma7.config.ts`.
+## Seed data
+
+Run the seed with:
+
+```bash
+npx tsx prisma/seed.ts
+```
+
+**Warning: this seed DELETES all existing users, applications, and interviews before adding demo data. Do not run it against data you need to keep.**
+
+## Project structure
+
+```text
+prisma/
+  schema.prisma
+  seed.ts
+src/
+  actions/                 Server actions
+  app/
+    (app)/                 Board, dashboard, interviews, settings, applications
+    (auth)/                Login and registration
+    api/                   Auth, reminders, export, interviews, and profile routes
+  components/
+    forms/                 Application and interview forms
+    providers/             Skeleton provider
+    ui/skeleton.tsx
+  generated/prisma/        Generated Prisma client
+  lib/                     Auth, mail, Prisma, statistics, and validators
+  proxy.ts
+prisma7.config.ts
+```
+
+## Known limitations
+
+- `/api/export` exports application records without checking the signed-in user.
+- `/api/interviews` returns interview and application records without checking the signed-in user.
+- Some server actions do not verify record ownership before updating or deleting records.
+- The reminder endpoint is unauthenticated if `CRON_SECRET` is unset.

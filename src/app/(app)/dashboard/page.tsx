@@ -6,9 +6,7 @@ import {
   MessageSquare,
   Users,
   Gift,
-  Calendar,
   Download,
-  Bell,
 } from "lucide-react";
 
 export default function DashboardPage() {

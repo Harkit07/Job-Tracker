@@ -54,7 +54,7 @@ async function ApplicationDetail({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-[#060913] text-white px-4 sm:px-6 lg:px-8 py-6">
-      <div className="max-w-[1400px] mx-auto">
+      <div className="max-w-350 mx-auto">
         {/* Breadcrumb */}
         <div className="text-[11px] text-gray-400 mb-4 flex items-center gap-1.5">
           <Link href="/board" className="hover:text-white">
@@ -98,10 +98,10 @@ async function ApplicationDetail({ params }: Props) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-gray-200">
+            <button className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/4 border border-white/10 text-xs text-gray-200">
               <Pencil className="w-3.5 h-3.5" /> Edit Application
             </button>
-            <button className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-gray-200">
+            <button className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/4 border border-white/10 text-xs text-gray-200">
               <RefreshCw className="w-3.5 h-3.5" /> Update Status
             </button>
             <button className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-400">
@@ -109,7 +109,7 @@ async function ApplicationDetail({ params }: Props) {
             </button>
             <Link
               href="/board"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-gray-200"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/4 border border-white/10 text-xs text-gray-200"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Back to Board
             </Link>

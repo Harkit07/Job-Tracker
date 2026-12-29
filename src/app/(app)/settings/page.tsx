@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Download, Trash2, Mail, Save } from "lucide-react";
+import { Download, Trash2, Save } from "lucide-react";
 import {
   updateProfileAction,
   deleteAccountAction,

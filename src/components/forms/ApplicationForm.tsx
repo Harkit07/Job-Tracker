@@ -121,7 +121,7 @@ export function ApplicationForm({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-[2px] p-4 overflow-y-auto">
-      <div className="relative w-full max-w-[760px] rounded-2xl bg-[#111827] border border-white/10 shadow-2xl text-white my-8">
+      <div className="relative w-full max-w-190 rounded-2xl bg-[#111827] border border-white/10 shadow-2xl text-white my-8">
         <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-white/10">
           <div>
             <h2 className="text-lg font-semibold">
@@ -245,7 +245,7 @@ export function ApplicationForm({
                   type="date"
                   value={form.applicationDate}
                   onChange={(e) => update("applicationDate", e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#161f30] border border-white/10 text-xs text-white [color-scheme:dark]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#161f30] border border-white/10 text-xs text-white scheme-dark"
                 />
                 <Calendar className="w-3.5 h-3.5 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
@@ -360,7 +360,7 @@ export function ApplicationForm({
                   type="date"
                   value={form.followUpDate ?? ""}
                   onChange={(e) => update("followUpDate", e.target.value)}
-                  className="px-3 py-1 rounded-lg bg-[#161f30] border border-white/10 text-xs text-white [color-scheme:dark]"
+                  className="px-3 py-1 rounded-lg bg-[#161f30] border border-white/10 text-xs text-white scheme-dark"
                 />
               </div>
             </div>
@@ -388,7 +388,7 @@ export function ApplicationForm({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs text-gray-200"
+                className="px-4 py-1.5 rounded-lg bg-white/4 border border-white/10 text-xs text-gray-200"
               >
                 Cancel
               </button>
