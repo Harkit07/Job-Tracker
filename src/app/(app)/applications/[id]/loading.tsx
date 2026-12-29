@@ -51,7 +51,7 @@ export default function ApplicationDetailLoading() {
               {[1, 2].map((i) => (
                 <div
                   key={i}
-                  className="rounded-xl bg-white/[0.02] border border-white/10 p-4 space-y-2.5"
+                  className="rounded-xl bg-white/2 border border-white/10 p-4 space-y-2.5"
                 >
                   <div className="flex justify-between">
                     <Skeleton width={176} height={16} />

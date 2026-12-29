@@ -163,7 +163,7 @@ async function ApplicationDetail({ params }: Props) {
               {app.interviews.map((interview) => (
                 <div
                   key={interview.id}
-                  className="rounded-xl bg-white/[0.02] border border-white/10 p-4"
+                  className="rounded-xl bg-white/2 border border-white/10 p-4"
                 >
                   <div className="flex items-center justify-between text-xs font-medium">
                     <span className="flex items-center gap-2 text-white">

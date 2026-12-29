@@ -341,7 +341,7 @@ export function BoardContent({ cards }: { cards: BoardCard[] }) {
                     </button>
                   </div>
 
-                  <div className="p-3 space-y-3 min-h-[140px]">
+                  <div className="p-3 space-y-3 min-h-35">
                     {columnCards.length === 0 ? (
                       <div className="rounded-xl border border-dashed border-white/10 p-4 text-center text-[11px] text-gray-500">
                         No applications
@@ -465,7 +465,7 @@ export function BoardContent({ cards }: { cards: BoardCard[] }) {
               </thead>
               <tbody className="divide-y divide-white/5 text-xs">
                 {filteredCards.map((card) => (
-                  <tr key={card.id} className="hover:bg-white/[0.02]">
+                  <tr key={card.id} className="hover:bg-white/2">
                     <td className="py-3 px-4 font-medium text-white">
                       {card.company}
                     </td>
