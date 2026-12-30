@@ -80,6 +80,10 @@ export async function updateProfileAction(data: {
   return { success: true };
 }
 
+export async function logoutAction() {
+  await signOut({ redirectTo: "/login" });
+}
+
 export async function deleteAccountAction() {
   const session = await auth();
   if (!session?.user?.email) return { error: "Unauthorized" };

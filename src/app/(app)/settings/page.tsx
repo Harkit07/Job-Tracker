@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Download, Trash2, Save } from "lucide-react";
+import { Download, Trash2, Save, LogOut } from "lucide-react";
 import {
   updateProfileAction,
   deleteAccountAction,
+  logoutAction,
 } from "@/actions/auth.actions";
 
 export default function SettingsPage() {
@@ -46,12 +47,26 @@ export default function SettingsPage() {
   return (
     <div className="min-h-screen bg-[#060913] text-white px-4 sm:px-6 lg:px-8 py-6">
       <div className="max-w-5xl mx-auto space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold">Settings</h1>
-          <p className="text-xs text-gray-400 mt-1">
-            Manage your account, preferences, reminders, and database
-            connections
-          </p>
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold">Settings</h1>
+            <p className="text-xs text-gray-400 mt-1">
+              Manage your account, preferences, reminders, and database
+              connections
+            </p>
+          </div>
+
+          {/* Logout Button in Header */}
+          <form action={logoutAction}>
+            <button
+              type="submit"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-xs font-medium text-red-400 transition-colors cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              Log Out
+            </button>
+          </form>
         </div>
 
         {statusMsg && (
@@ -96,7 +111,7 @@ export default function SettingsPage() {
             </div>
             <button
               onClick={saveProfile}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-semibold cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" /> Save Profile
             </button>
@@ -140,27 +155,40 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        {/* Data & Danger Zone */}
+        {/* Data & Danger Zone + Logout */}
         <div className="rounded-2xl bg-[#0b101d]/90 border border-white/10 p-5 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="text-sm font-semibold mb-1">Data &amp; Backups</h2>
+          <div className="space-y-2">
+            <h2 className="text-sm font-semibold">Data &amp; Backups</h2>
             <a
               href="/api/export"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/4 border border-white/10 text-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/4 hover:bg-white/8 border border-white/10 text-xs"
             >
               <Download className="w-3.5 h-3.5" /> Export All Data (CSV)
             </a>
           </div>
-          <button
-            onClick={async () => {
-              if (confirm("Permanently delete account and all data?")) {
-                await deleteAccountAction();
-              }
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs"
-          >
-            <Trash2 className="w-3.5 h-3.5" /> Delete Account
-          </button>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Logout Button in Account Actions */}
+            <form action={logoutAction}>
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-medium transition-colors cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" /> Sign Out
+              </button>
+            </form>
+
+            <button
+              onClick={async () => {
+                if (confirm("Permanently delete account and all data?")) {
+                  await deleteAccountAction();
+                }
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-medium transition-colors cursor-pointer"
+            >
+              <Trash2 className="w-3.5 h-3.5" /> Delete Account
+            </button>
+          </div>
         </div>
       </div>
     </div>

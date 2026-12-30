@@ -1,13 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { getDashboardStats } from "@/lib/stats";
-import {
-  Briefcase,
-  MessageSquare,
-  Users,
-  Gift,
-  Download,
-} from "lucide-react";
+import { Briefcase, MessageSquare, Users, Gift, Download } from "lucide-react";
 
 export default function DashboardPage() {
   return (
@@ -34,7 +28,6 @@ async function DashboardData() {
           </a>
         </div>
 
-        {/* 4 KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div className="rounded-2xl bg-[#0b101d]/90 border border-white/10 p-4">
             <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-2">
@@ -68,7 +61,6 @@ async function DashboardData() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Funnel & Weekly Activity */}
           <div className="lg:col-span-8 space-y-5">
             <div className="rounded-2xl bg-[#0b101d]/90 border border-white/10 p-5">
               <h2 className="text-sm font-semibold mb-4">Application Funnel</h2>
@@ -133,7 +125,6 @@ async function DashboardData() {
             </div>
           </div>
 
-          {/* Right Column */}
           <div className="lg:col-span-4 space-y-5">
             <div className="rounded-2xl bg-[#0b101d]/90 border border-white/10 p-5">
               <h2 className="text-sm font-semibold mb-4">

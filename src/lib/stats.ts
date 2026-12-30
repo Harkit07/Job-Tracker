@@ -1,13 +1,29 @@
 import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
 
 export async function getDashboardStats() {
+  const session = await auth();
+  let userId: string | null = null;
+
+  if (session?.user?.email) {
+    const user = await prisma.user.findUnique({
+      where: { email: session.user.email },
+      select: { id: true },
+    });
+    userId = user?.id ?? null;
+  }
+
   const [applications, upcomingInterviews] = await Promise.all([
     prisma.jobApplication.findMany({
+      where: userId ? { userId } : undefined,
       orderBy: { appliedAt: "desc" },
       include: { interviews: true },
     }),
     prisma.interview.findMany({
-      where: { completed: false },
+      where: {
+        completed: false,
+        ...(userId ? { application: { userId } } : {}),
+      },
       orderBy: { scheduledAt: "asc" },
       take: 5,
       include: { application: { select: { company: true, role: true } } },
@@ -48,7 +64,6 @@ export async function getDashboardStats() {
     GitHub: applications.filter((a) => a.source === "GitHub").length,
   };
 
-  // Last 6 weeks activity
   const now = new Date();
   const weeks = Array.from({ length: 6 }).map((_, idx) => {
     const weekIndex = 5 - idx;
@@ -56,10 +71,12 @@ export async function getDashboardStats() {
     start.setDate(now.getDate() - weekIndex * 7 - 6);
     const end = new Date(now);
     end.setDate(now.getDate() - weekIndex * 7);
-    const count = applications.filter(
-      (a) => a.appliedAt >= start && a.appliedAt <= end,
-    ).length;
-    return { label: `Week ${idx + 1}`, count };
+    return {
+      label: `Week ${idx + 1}`,
+      count: applications.filter(
+        (a) => a.appliedAt >= start && a.appliedAt <= end,
+      ).length,
+    };
   });
 
   return {
