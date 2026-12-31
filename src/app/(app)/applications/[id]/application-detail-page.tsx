@@ -3,10 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
 import {
-  Pencil,
-  RefreshCw,
-  Trash2,
   ArrowLeft,
   DollarSign,
   Calendar,
@@ -15,8 +13,8 @@ import {
   CheckCircle2,
   Circle,
   Video,
-  Plus,
 } from "lucide-react";
+import { ApplicationDetailClient } from "./ApplicationDetailClient";
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString("en-US", {
@@ -39,10 +37,23 @@ export default function ApplicationDetailPage({ params }: Props) {
 async function ApplicationDetail({ params }: Props) {
   const { id } = await params;
   await connection();
-  const app = await prisma.jobApplication.findUnique({
-    where: { id },
+
+  const session = await auth();
+  const user = session?.user?.email
+    ? await prisma.user.findUnique({
+        where: { email: session.user.email },
+        select: { id: true },
+      })
+    : null;
+
+  const app = await prisma.jobApplication.findFirst({
+    where: {
+      id,
+      ...(user ? { userId: user.id } : {}),
+    },
     include: { interviews: { orderBy: { scheduledAt: "asc" } } },
   });
+
   if (!app) notFound();
 
   const money = (n: number) => `$${n.toLocaleString("en-US")}`;
@@ -98,15 +109,26 @@ async function ApplicationDetail({ params }: Props) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/4 border border-white/10 text-xs text-gray-200">
-              <Pencil className="w-3.5 h-3.5" /> Edit Application
-            </button>
-            <button className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/4 border border-white/10 text-xs text-gray-200">
-              <RefreshCw className="w-3.5 h-3.5" /> Update Status
-            </button>
-            <button className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-400">
-              <Trash2 className="w-3.5 h-3.5" /> Delete
-            </button>
+            <ApplicationDetailClient
+              app={{
+                id: app.id,
+                company: app.company,
+                role: app.role,
+                location: app.location,
+                jobType: app.jobType,
+                status: app.status,
+                salaryMin: app.salaryMin,
+                salaryMax: app.salaryMax,
+                jobUrl: app.jobUrl,
+                source: app.source,
+                notes: app.notes,
+                appliedAt: app.appliedAt.toISOString(),
+                followUpEnabled: app.followUpEnabled,
+                followUpDate: app.followUpDate
+                  ? app.followUpDate.toISOString()
+                  : null,
+              }}
+            />
             <Link
               href="/board"
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/4 border border-white/10 text-xs text-gray-200"
@@ -120,7 +142,6 @@ async function ApplicationDetail({ params }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Left */}
           <div className="lg:col-span-8 space-y-5">
-            {/* Application Details */}
             <div className="rounded-2xl bg-[#0b101d]/90 border border-white/10 p-5">
               <h2 className="text-sm font-semibold mb-3">
                 Application Details
@@ -150,7 +171,6 @@ async function ApplicationDetail({ params }: Props) {
               </div>
             </div>
 
-            {/* Interviews Timeline */}
             <div className="rounded-2xl bg-[#0b101d]/90 border border-white/10 p-5 space-y-3">
               <h2 className="text-sm font-semibold mb-2">
                 Interviews Timeline
@@ -196,16 +216,11 @@ async function ApplicationDetail({ params }: Props) {
                   )}
                 </div>
               ))}
-
-              <button className="w-full py-2.5 rounded-xl border border-dashed border-white/15 text-xs text-gray-300 hover:border-white/30 inline-flex items-center justify-center gap-1.5">
-                <Plus className="w-3.5 h-3.5" /> Add Interview Round
-              </button>
             </div>
           </div>
 
           {/* Right */}
           <div className="lg:col-span-4 space-y-5">
-            {/* Salary & Comp */}
             <div className="rounded-2xl bg-[#0b101d]/90 border border-white/10 p-5 text-center">
               <h2 className="text-sm font-semibold mb-3">Salary &amp; Comp</h2>
               <div className="text-sm font-bold text-white">{salary}</div>

@@ -22,7 +22,14 @@ export const authConfig = {
         return true;
       }
 
-      return isLoggedIn;
+      if (!isLoggedIn) {
+        // Preserves ?callbackUrl=/applications/<id>
+        const loginUrl = new URL("/login", nextUrl);
+        loginUrl.searchParams.set("callbackUrl", nextUrl.pathname + nextUrl.search);
+        return Response.redirect(loginUrl);
+      }
+
+      return true;
     },
   },
 } satisfies NextAuthConfig;
