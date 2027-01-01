@@ -313,7 +313,7 @@ export function BoardContent({ cards }: { cards: BoardCard[] }) {
 
         {/* Kanban / List */}
         {view === "kanban" ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 items-start">
+          <div className="kanban-board grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 items-start">
             {COLUMNS.map((colTitle) => {
               const columnCards = filteredCards.filter(
                 (c) => c.status === colTitle,
@@ -451,7 +451,7 @@ export function BoardContent({ cards }: { cards: BoardCard[] }) {
             })}
           </div>
         ) : (
-          <div className="rounded-2xl bg-[#0b101d]/90 border border-white/10 overflow-hidden">
+          <div className="board-list-scroll rounded-2xl bg-[#0b101d]/90 border border-white/10 overflow-hidden">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-white/10 text-[11px] uppercase text-gray-400">

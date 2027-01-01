@@ -38,10 +38,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#060913] text-white font-sans flex flex-col">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 h-16 border-b border-white/10 bg-[#080c17]/90 backdrop-blur-md">
-        <div className="max-w-[1600px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <header className="app-header sticky top-0 z-40 h-16 border-b border-white/10 bg-[#080c17]/90 backdrop-blur-md">
+        <div className="app-header-inner max-w-[1600px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           {/* Left: Brand + Search */}
-          <div className="flex items-center gap-8">
+          <div className="app-header-brand-search flex items-center gap-8">
             <Link
               href="/board"
               className="flex items-center gap-2.5 shrink-0 group"
@@ -67,7 +67,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             {/* Global Search Form */}
             <form
               onSubmit={handleGlobalSearch}
-              className="hidden md:flex items-center relative w-64 lg:w-80"
+              className="app-global-search hidden md:flex items-center relative w-64 lg:w-80"
             >
               <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 pointer-events-none" />
               <input
@@ -81,7 +81,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Center: Navigation Links */}
-          <nav className="hidden md:flex items-center h-full gap-1 sm:gap-2">
+          <nav className="app-nav hidden md:flex items-center h-full gap-1 sm:gap-2">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive =
@@ -91,7 +91,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative h-full px-3.5 inline-flex items-center gap-2 text-xs font-medium transition-colors ${
+                  className={`app-nav-link relative h-full px-3.5 inline-flex items-center gap-2 text-xs font-medium transition-colors ${
                     isActive
                       ? "text-blue-400"
                       : "text-gray-400 hover:text-white"
@@ -100,7 +100,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   <Icon className="w-3.5 h-3.5" />
                   <span>{item.label}</span>
                   {isActive && (
-                    <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-blue-500 rounded-t-full shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+                    <span className="app-nav-active-indicator absolute bottom-0 left-2 right-2 h-0.5 bg-blue-500 rounded-t-full shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
                   )}
                 </Link>
               );
@@ -108,7 +108,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* Right: Notification + User Profile */}
-          <div className="flex items-center gap-4">
+          <div className="app-header-actions flex items-center gap-4">
             <button
               type="button"
               aria-label="Notifications"
@@ -117,7 +117,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <Bell className="w-4 h-4" />
             </button>
 
-            <div className="h-6 w-px bg-white/10 hidden sm:block" />
+            <div className="app-header-divider h-6 w-px bg-white/10 hidden sm:block" />
 
             <Link href="/settings" className="flex items-center gap-2.5 group">
               <div className="w-8 h-8 rounded-full overflow-hidden border border-white/15 bg-slate-800 shrink-0">
@@ -128,7 +128,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 />
               </div>
 
-              <div className="hidden sm:block text-left leading-tight">
+              <div className="app-profile-details hidden sm:block text-left leading-tight">
                 <div className="text-xs font-semibold text-white group-hover:text-blue-400 transition-colors">
                   Harkit Singh
                 </div>
@@ -137,14 +137,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 </div>
               </div>
 
-              <ChevronDown className="w-3.5 h-3.5 text-gray-400 hidden sm:block" />
+              <ChevronDown className="app-profile-chevron w-3.5 h-3.5 text-gray-400 hidden sm:block" />
             </Link>
           </div>
         </div>
       </header>
 
       {/* Main Page Content */}
-      <main className="flex-1">{children}</main>
+      <main className="app-main flex-1">{children}</main>
     </div>
   );
 }

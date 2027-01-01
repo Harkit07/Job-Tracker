@@ -50,8 +50,8 @@ export function InterviewForm({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-[#111827] border border-white/10 p-6 text-white">
+    <div className="interview-modal fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+      <div className="interview-dialog w-full max-w-md rounded-2xl bg-[#111827] border border-white/10 p-6 text-white">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-base font-semibold">Schedule Interview</h2>
           <button onClick={onClose} className="text-gray-400 hover:text-white">

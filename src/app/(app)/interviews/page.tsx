@@ -80,9 +80,9 @@ export default function InterviewsPage() {
               {upcoming.map((iv) => (
                 <div
                   key={iv.id}
-                  className="rounded-2xl bg-[#0b101d]/90 border border-white/10 p-5"
+                  className="interview-card rounded-2xl bg-[#0b101d]/90 border border-white/10 p-5"
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="interview-card-content flex items-center justify-between">
                     <div>
                       <h3 className="text-sm font-semibold">
                         {iv.application.company} — {iv.application.role}
@@ -106,7 +106,7 @@ export default function InterviewsPage() {
                         </p>
                       )}
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="interview-actions flex items-center gap-2">
                       <button
                         onClick={async () => {
                           await toggleInterviewCompleted(iv.id, true);
@@ -143,7 +143,7 @@ export default function InterviewsPage() {
               {past.map((iv) => (
                 <div
                   key={iv.id}
-                  className="rounded-2xl bg-[#0b101d]/90 border border-white/10 p-5 flex items-center justify-between"
+                  className="interview-card past-interview-card rounded-2xl bg-[#0b101d]/90 border border-white/10 p-5 flex items-center justify-between"
                 >
                   <div>
                     <h3 className="text-sm font-semibold">

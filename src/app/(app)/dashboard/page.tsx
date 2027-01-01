@@ -64,7 +64,7 @@ async function DashboardData() {
           <div className="lg:col-span-8 space-y-5">
             <div className="rounded-2xl bg-[#0b101d]/90 border border-white/10 p-5">
               <h2 className="text-sm font-semibold mb-4">Application Funnel</h2>
-              <div className="grid grid-cols-5 gap-3 text-center">
+              <div className="dashboard-funnel grid grid-cols-5 gap-3 text-center">
                 {[
                   {
                     label: "Wishlist",
